@@ -1,0 +1,69 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Thème clair — par défaut, quoi que dise le système */
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f4f6f5;
+  --color-text: #161918;
+  --color-muted: #5c6360;
+  --color-line: #e3e6e4;
+  --color-line-strong: #cdd2cf;
+
+  --color-accent: #075e46;
+  --color-accent-hover: #054a37;
+  --color-accent-soft: #e6f2ec;
+
+  --color-bg-navigation: #ffffff;
+
+  --font-heading: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+
+  --nav-height: 4.25rem;
+  --max-width: 72rem;
+  --radius: 6px;
+}
+
+/* Thème sombre — uniquement si le visiteur le demande */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #111312;
+  --color-surface: #181b1a;
+  --color-text: #eceeed;
+  --color-muted: #9ca3a0;
+  --color-line: #262a28;
+  --color-line-strong: #353a37;
+
+  --color-accent: #4fb58f;
+  --color-accent-hover: #6cc7a5;
+  --color-accent-soft: #17291f;
+
+  --color-bg-navigation: #111312;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
