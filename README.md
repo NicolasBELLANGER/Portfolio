@@ -1,75 +1,88 @@
-# React + TypeScript + Vite
+# Portfolio — Nicolas Bellanger
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site personnel one-page de développeur full-stack : projets, parcours, compétences et contact.
 
-Currently, two official plugins are available:
+**En ligne :** [TON_URL](https://TON_URL)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Brique | Choix |
+|---|---|
+| Build | Vite |
+| UI | React + TypeScript |
+| Styles | SCSS, nomenclature BEM |
+| Typographie | Bricolage Grotesque (titres), polices système (texte) |
+| Hébergement | statique — [Vercel / VPS] |
 
-## Expanding the ESLint configuration
+Aucune dépendance d'interface : pas de router, pas de librairie de composants, pas de framework CSS.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Démarrer
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev        # serveur de développement
+npm run build      # build de production dans dist/
+npm run preview    # prévisualiser le build
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Structure
 
 ```
+src/
+├── components/
+│   ├── NavBar/        # navigation par ancres + menu mobile
+│   ├── Hero/
+│   ├── Project/       # section projets + ProjectItem
+│   ├── AboutMe/       # présentation + frise du parcours
+│   ├── Parcours/
+│   ├── Skills/        # section compétences + SkillItem
+│   ├── Contact/
+│   ├── Footer/
+│   └── ThemeToggle/
+├── content/           # données typées : projets, compétences, parcours
+├── hooks/
+│   └── useReveal.ts   # apparition au scroll
+├── index.css          # reset, tokens de couleur, thèmes
+└── main.tsx
+public/
+├── img/               # captures et photo, en WebP
+└── CV-Nicolas-Bellanger-Developpeur-Full-Stack.pdf
+```
+
+Chaque composant vit dans son dossier avec son fichier `.scss`. Le contenu est séparé de l'affichage : ajouter un projet revient à ajouter un objet dans `src/content/projects.ts`.
+
+---
+
+## Choix techniques
+
+**Navigation par ancres, sans router.** Le site tient sur une seule page. Des liens `#section` natifs suffisent, avec `scroll-margin-top` pour compenser la barre de navigation fixe. Un router aurait ajouté du poids et une configuration serveur pour rien.
+
+**BEM plutôt que CSS Modules.** Sans scoping automatique, les classes doivent être uniques. La convention `bloc__element--modificateur` garantit l'absence de collision tout en gardant des noms lisibles dans l'inspecteur.
+
+**Design tokens en variables CSS.** Couleurs, polices et dimensions sont déclarées une fois dans `:root`. Le thème sombre redéfinit uniquement les tokens de couleur ; aucun composant n'a de couleur en dur.
+
+**Thème clair par défaut, sombre au choix.** Le thème est porté par un attribut `data-theme` sur `<html>` et mémorisé dans `localStorage`. Un script inline dans `index.html` l'applique avant le premier rendu, pour éviter le flash de thème au chargement.
+
+**Apparition au scroll avec `IntersectionObserver`.** Le hook `useReveal` déclenche l'animation une seule fois puis se déconnecte. Les animations CSS pilotées par le scroll (`animation-timeline`) ont été écartées : leur support navigateur est encore incomplet.
+
+**Aucun appel réseau externe.** Polices et images sont servies depuis le site lui-même, sans CDN tiers.
+
+---
+
+## Accessibilité et performance
+
+- Un seul `<h1>`, hiérarchie de titres continue, repères `<nav>`, `<main>`, `<footer>`
+- Navigation clavier complète, anneau de focus visible
+- Menu mobile piloté par `aria-expanded` et `aria-controls`
+
+---
+
+## Contact
+
+[bellanger.nicolas.pro@gmail.com](mailto:bellanger.nicolas.pro@gmail.com) · [LinkedIn](TON_LINKEDIN) · [GitHub](TON_GITHUB)
