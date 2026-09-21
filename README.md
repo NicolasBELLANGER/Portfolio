@@ -85,4 +85,4 @@ Chaque composant vit dans son dossier avec son fichier `.scss`. Le contenu est s
 
 ## Contact
 
-[bellanger.nicolas.pro@gmail.com](mailto:bellanger.nicolas.pro@gmail.com) · [LinkedIn](TON_LINKEDIN) · [GitHub](TON_GITHUB)
+[bellanger.nicolas.pro@gmail.com](mailto:bellanger.nicolas.pro@gmail.com) · [LinkedIn](www.linkedin.com/in/nicolas-bellanger-2803b0232) · [GitHub](https://github.com/NicolasBELLANGER)
