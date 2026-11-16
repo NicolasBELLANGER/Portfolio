@@ -50,28 +50,30 @@
       position: absolute;
       inset-inline: 0;
       bottom: 0;
-      height: 1px;
-      background: currentColor;
+      height: 2px;
+      background: var(--color-accent);
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.18s ease;
     }
 
     &:hover,
-    &:focus-visible {
+    &:focus-visible,
+    &[aria-current] {
       color: var(--color-text);
     }
 
     &:hover::after,
-    &:focus-visible::after {
+    &:focus-visible::after,
+    &[aria-current]::after {
       transform: scaleX(1);
     }
   }
 
   &__burger {
     display: none;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
     margin-right: -0.5rem;
     padding: 0;
     background: none;
@@ -106,7 +108,7 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 960px) {
   .navigation-bar {
     &__burger {
       display: block;
@@ -139,6 +141,11 @@
 
       &::after {
         display: none;
+      }
+
+      &[aria-current] {
+        color: var(--color-accent);
+        box-shadow: inset 3px 0 0 var(--color-accent);
       }
     }
   }

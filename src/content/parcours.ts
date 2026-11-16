@@ -9,26 +9,35 @@ export type Parcours = {
 
 export const parcours: Parcours[] = [
   {
+    id: "innocean-cdd",
+    type: "experience",
+    title: "Développeur web — CDD (statut cadre)",
+    place: "INNOCEAN France · plateformes Hyundai",
+    period: "10/2026 — 12/2026",
+    description:
+      "Calculette TCO thermique vs électrique en Svelte intégrée à AEM, intégration de widgets tiers de support client, suivi des erreurs en production avec Sentry.",
+  },
+  {
     id: "innocean",
     type: "experience",
-    title: "Alternance développeur full-stack",
+    title: "Développeur web front-end — Alternance",
     place: "INNOCEAN France · plateformes Hyundai",
-    period: "2023 — 2026",
+    period: "09/2023 — 09/2026",
     description:
-      "Développement des modules interactifs du site Hyundai France : comparateur de véhicules, guide électrique, carrousel 360°. Tests A/B sur le tunnel de configuration, avec +22 % de taux de complétion.",
+      "Comparateur de véhicules en Svelte et Node.js intégré à AEM, composants interactifs des pages modèles (carrousel 360°, Guide VE), personnalisation et A/B testing avec Dynamic Yield (+22 % de complétion du configurateur). Travail en Scrum avec les équipes marketing, UX et data.",
   },
   {
     id: "mastere",
     type: "formation",
     title: "Mastère Manager Développeur Full-Stack",
-    place: "EFREI Paris",
+    place: "EFREI Paris-Panthéon-Assas",
     period: "2024 — 2026",
   },
   {
     id: "bachelor",
     type: "formation",
     title: "Bachelor Développeur Web et Application",
-    place: "EFREI Paris",
+    place: "EFREI Paris-Panthéon-Assas",
     period: "2023 — 2024",
   },
   {

@@ -3,7 +3,7 @@ import { parcours } from "../../content/parcours";
 
 export default function Parcours() {
   return (
-    <div className="parcours">
+    <div className="parcours" id="parcours">
       <h3 className="parcours__title">Mon parcours</h3>
 
       <ol className="parcours__list">
@@ -13,6 +13,7 @@ export default function Parcours() {
             className="parcours__step"
             data-type={step.type}
             data-side={i % 2 === 0 ? "left" : "right"}
+            data-reveal
           >
             <div className="parcours__content">
               <span className="parcours__period">{step.period}</span>

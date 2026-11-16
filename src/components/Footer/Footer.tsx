@@ -1,4 +1,5 @@
 import "./Footer.scss";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "../../content/links";
 
 export default function Footer() {
 
@@ -6,12 +7,12 @@ export default function Footer() {
 
     return (
         <footer className="footer">
-            <p className="footer__text">© {currentYear} BELLANGER Nicolas.</p>
+            <p className="footer__text">© {currentYear} Nicolas Bellanger.</p>
             <div className="footer__links">
-                <a className="footer__link" href="https://www.linkedin.com/in/nicolas-bellanger-2803b0232/">Linkedin</a>
-                <a className="footer__link" href="https://github.com/NicolasBELLANGER">GitHub</a>
-                <a className="footer__link" href="mailto:bellanger.nicolas.pro@gmail.com">
-                    bellanger.nicolas.pro@gmail.com
+                <a className="footer__link" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a className="footer__link" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a className="footer__link" href={`mailto:${EMAIL}`}>
+                    {EMAIL}
                 </a>
             </div>
         </footer>

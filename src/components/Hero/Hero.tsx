@@ -1,4 +1,5 @@
 import "./Hero.scss";
+import { GITHUB_URL, LINKEDIN_URL } from "../../content/links";
 
 export default function Hero() {
   return (
@@ -6,8 +7,8 @@ export default function Hero() {
       <div className="hero__inner">
         <p className="hero__eyebrow">Développeur full-stack — Île-de-France</p>
 
-        <h1 className="hero__title">BELLANGER Nicolas</h1>
-        
+        <h1 className="hero__title">Nicolas Bellanger</h1>
+
         <p className="hero__lead">
           Je conçois et développe des interfaces web et des applications
           mobiles, du front à l'API. Trois ans passés sur les plateformes
@@ -24,13 +25,23 @@ export default function Hero() {
           <a className="hero__button hero__button--primary" href="#projets">
             Voir mes projets
           </a>
-          <a
-            className="hero__button hero__button--ghost"
-            href="mailto:TON_EMAIL"
-          >
+          <a className="hero__button hero__button--ghost" href="#contact">
             Me contacter
           </a>
         </div>
+
+        <ul className="hero__socials">
+          <li>
+            <a className="hero__social" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a className="hero__social" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
   );

@@ -8,12 +8,12 @@ export const skills : Skill[] = [
     {
         id: "frontend",
         name: "Développement Frontend",
-        stack: ["HTML", "CSS", "JavaScript", "React", "Svelte"]
+        stack: ["HTML", "CSS / Sass", "JavaScript", "TypeScript", "React", "Svelte", "Web Components"]
     },
     {
         id: "backend",
         name: "Développement Backend",
-        stack: ["Node.js", "Express"]
+        stack: ["Node.js", "Express", "Supabase"]
     },
     {
         id: "database",
@@ -22,8 +22,18 @@ export const skills : Skill[] = [
     },
     {
         id: "devops",
-        name: "DevOps",
-        stack: ["Docker", "CI/CD"]
+        name: "DevOps & CMS",
+        stack: ["Docker", "CI/CD", "Git", "Sentry", "AEM"]
+    },
+    {
+        id: "marketing",
+        name: "Personnalisation & Analytics",
+        stack: ["Dynamic Yield", "A/B testing", "Analytics"]
+    },
+    {
+        id: "workflow",
+        name: "Méthodes & Outils",
+        stack: ["Scrum", "Jira", "Cursor", "Claude Code"]
     },
     {
         id: "design",

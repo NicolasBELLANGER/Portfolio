@@ -1,7 +1,6 @@
 import { useState } from "react";
 import "./Contact.scss";
-
-const EMAIL = "bellanger.nicolas.pro@gmail.com";
+import { CV_URL, EMAIL, GITHUB_URL, LINKEDIN_URL } from "../../content/links";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -37,10 +36,16 @@ export default function Contact() {
         <div className="contact__actions">
           <a
             className="contact__button contact__button--primary"
-            href="/Nicolas_BELLANGER_CV.pdf"
+            href={CV_URL}
             download
           >
             Télécharger mon CV
+          </a>
+          <a className="contact__button" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          <a className="contact__button" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+            GitHub
           </a>
         </div>
       </div>

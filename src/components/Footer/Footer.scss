@@ -27,6 +27,7 @@
 
     &:hover,
     &:focus-visible {
+      color: var(--color-accent);
       text-decoration: underline;
     }
   }

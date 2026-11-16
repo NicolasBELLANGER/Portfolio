@@ -10,7 +10,8 @@ body {
   padding: 0;
 }
 
-/* Thème clair — par défaut, quoi que dise le système */
+/* Thème clair — par défaut ; le script du <head> applique le sombre
+   si le visiteur l'a choisi ou si son système le demande */
 :root {
   --color-bg: #ffffff;
   --color-surface: #f4f6f5;
@@ -22,6 +23,7 @@ body {
   --color-accent: #075e46;
   --color-accent-hover: #054a37;
   --color-accent-soft: #e6f2ec;
+  --color-on-accent: #ffffff;
 
   --color-bg-navigation: #ffffff;
 
@@ -48,6 +50,7 @@ body {
   --color-accent: #4fb58f;
   --color-accent-hover: #6cc7a5;
   --color-accent-soft: #17291f;
+  --color-on-accent: #111312;
 
   --color-bg-navigation: #111312;
 }
@@ -66,4 +69,32 @@ html {
 
 section {
   scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+
+/* Point final en accent sur les titres de section */
+main h2::after,
+.parcours__title::after {
+  content: ".";
+  color: var(--color-accent);
+}
+
+/* Apparition au scroll — voir useRevealOnScroll */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal][data-revealed] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

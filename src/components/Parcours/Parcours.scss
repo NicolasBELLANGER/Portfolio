@@ -1,18 +1,12 @@
 .parcours {
-    padding: 6rem clamp(1rem, 4vw, 2.5rem);
-    background: var(--color-surface);
+    padding-top: 6rem;
+    scroll-margin-top: var(--nav-height);
 
     &__title {
-        margin: 0 0 0.5rem;
+        margin: 0 0 3rem;
         font-family: var(--font-heading);
         font-size: clamp(1.75rem, 4vw, 3.5rem);
         font-weight: 500;
-        text-align: center;
-    }
-
-    &__intro {
-        margin: 0 0 4rem;
-        color: var(--color-muted);
         text-align: center;
     }
 
@@ -31,7 +25,7 @@
             left: 50%;
             width: 1px;
             transform: translateX(-50%);
-            background: black;
+            background: var(--color-line-strong);
         }
     }
 
@@ -54,13 +48,13 @@
             height: 20px;
             border-radius: 50%;
             transform: translateX(-50%);
-            background: black;
+            background: var(--color-accent);
             z-index: 1;
         }
 
         &[data-type="formation"]::before {
             background: var(--color-bg);
-            border: 2px solid black;
+            border: 2px solid var(--color-accent);
         }
 
         &[data-side="left"] {

@@ -47,7 +47,7 @@ src/
 │   └── ThemeToggle/
 ├── content/           # données typées : projets, compétences, parcours
 ├── hooks/
-│   └── useReveal.ts   # apparition au scroll
+│   └── useReveal.ts   # apparition au scroll + section active de la nav
 ├── index.css          # reset, tokens de couleur, thèmes
 └── main.tsx
 public/
@@ -67,9 +67,9 @@ Chaque composant vit dans son dossier avec son fichier `.scss`. Le contenu est s
 
 **Design tokens en variables CSS.** Couleurs, polices et dimensions sont déclarées une fois dans `:root`. Le thème sombre redéfinit uniquement les tokens de couleur ; aucun composant n'a de couleur en dur.
 
-**Thème clair par défaut, sombre au choix.** Le thème est porté par un attribut `data-theme` sur `<html>` et mémorisé dans `localStorage`. Un script inline dans `index.html` l'applique avant le premier rendu, pour éviter le flash de thème au chargement.
+**Thème du système par défaut, modifiable au clic.** Le thème est porté par un attribut `data-theme` sur `<html>`. Sans choix enregistré, il suit `prefers-color-scheme` ; le choix fait avec le bouton est mémorisé dans `localStorage`. Un script inline dans `index.html` l'applique avant le premier rendu, pour éviter le flash de thème au chargement.
 
-**Apparition au scroll avec `IntersectionObserver`.** Le hook `useReveal` déclenche l'animation une seule fois puis se déconnecte. Les animations CSS pilotées par le scroll (`animation-timeline`) ont été écartées : leur support navigateur est encore incomplet.
+**Apparition au scroll avec `IntersectionObserver`.** Le hook `useRevealOnScroll` observe tous les éléments marqués `data-reveal` avec un seul observer et révèle chacun une seule fois. Le même mécanisme (`useActiveSection`) met en évidence la section courante dans la navigation. Les animations CSS pilotées par le scroll (`animation-timeline`) ont été écartées : leur support navigateur est encore incomplet.
 
 **Aucun appel réseau externe.** Polices et images sont servies depuis le site lui-même, sans CDN tiers.
 
@@ -79,10 +79,11 @@ Chaque composant vit dans son dossier avec son fichier `.scss`. Le contenu est s
 
 - Un seul `<h1>`, hiérarchie de titres continue, repères `<nav>`, `<main>`, `<footer>`
 - Navigation clavier complète, anneau de focus visible
-- Menu mobile piloté par `aria-expanded` et `aria-controls`
+- Menu mobile piloté par `aria-expanded` et `aria-controls`, fermable avec Échap ou par un clic extérieur
+- Animations désactivées avec `prefers-reduced-motion`
 
 ---
 
 ## Contact
 
-[bellanger.nicolas.pro@gmail.com](mailto:bellanger.nicolas.pro@gmail.com) · [LinkedIn](www.linkedin.com/in/nicolas-bellanger-2803b0232) · [GitHub](https://github.com/NicolasBELLANGER)
+[bellanger.nicolas.pro@gmail.com](mailto:bellanger.nicolas.pro@gmail.com) · [LinkedIn](https://www.linkedin.com/in/nicolas-bellanger-2803b0232) · [GitHub](https://github.com/NicolasBELLANGER)
