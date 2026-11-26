@@ -10,8 +10,7 @@ body {
   padding: 0;
 }
 
-/* Thème clair — par défaut ; le script du <head> applique le sombre
-   si le visiteur l'a choisi ou si son système le demande */
+/* Thème clair — par défaut, quoi que dise le système */
 :root {
   --color-bg: #ffffff;
   --color-surface: #f4f6f5;

@@ -17,15 +17,12 @@
       content="Interfaces web et applications mobiles, du front à l'API. Disponible pour un CDI en Île-de-France."
     />
     <script>
-      // Choix explicite du visiteur, sinon préférence du système
+      // Choix explicite du visiteur, sinon thème clair
       let t = null;
       try {
         t = localStorage.getItem("theme");
       } catch {}
-      if (t !== "light" && t !== "dark") {
-        t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      }
-      document.documentElement.dataset.theme = t;
+      document.documentElement.dataset.theme = t === "dark" ? "dark" : "light";
     </script>
   </head>
   <body>

@@ -67,7 +67,7 @@ Chaque composant vit dans son dossier avec son fichier `.scss`. Le contenu est s
 
 **Design tokens en variables CSS.** Couleurs, polices et dimensions sont déclarées une fois dans `:root`. Le thème sombre redéfinit uniquement les tokens de couleur ; aucun composant n'a de couleur en dur.
 
-**Thème du système par défaut, modifiable au clic.** Le thème est porté par un attribut `data-theme` sur `<html>`. Sans choix enregistré, il suit `prefers-color-scheme` ; le choix fait avec le bouton est mémorisé dans `localStorage`. Un script inline dans `index.html` l'applique avant le premier rendu, pour éviter le flash de thème au chargement.
+**Thème clair par défaut, sombre au choix.** Le thème est porté par un attribut `data-theme` sur `<html>` ; le choix fait avec le bouton est mémorisé dans `localStorage`. Un script inline dans `index.html` l'applique avant le premier rendu, pour éviter le flash de thème au chargement.
 
 **Apparition au scroll avec `IntersectionObserver`.** Le hook `useRevealOnScroll` observe tous les éléments marqués `data-reveal` avec un seul observer et révèle chacun une seule fois. Le même mécanisme (`useActiveSection`) met en évidence la section courante dans la navigation. Les animations CSS pilotées par le scroll (`animation-timeline`) ont été écartées : leur support navigateur est encore incomplet.
 
