@@ -8,7 +8,7 @@ export default function AboutMe() {
         <div className="about-me__intro">
           <div className="about-me__image">
             <img
-              src="/img/nicolas.webp"
+              src="/img/undraw_working-at-home_usrj.png"
               alt="Nicolas Bellanger"
               width={480}
               height={600}
